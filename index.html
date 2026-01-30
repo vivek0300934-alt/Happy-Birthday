@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Romantic Birthday Wishes 💖🎉</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background:linear-gradient(135deg,#ffd6e8,#e8d6ff);
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+}
+
+/* COMMON */
+.screen{
+  display:none;
+  background:#fff;
+  width:90%;
+  max-width:460px;
+  padding:30px 25px 45px;
+  border-radius:26px;
+  box-shadow:0 20px 45px rgba(255,105,180,.35);
+  text-align:center;
+}
+.screen.active{display:block}
+
+h1{
+  font-family:'Playfair Display',serif;
+  color:#d6336c;
+}
+p{
+  font-size:18px;
+  line-height:1.6;
+  color:#4d2c5c;
+  white-space:pre-line;
+}
+
+button{
+  margin-top:22px;
+  background:#d6336c;
+  color:#fff;
+  border:none;
+  padding:12px 36px;
+  font-size:16px;
+  border-radius:30px;
+  cursor:pointer;
+}
+
+/* LETTER */
+#sealedLetter{
+  width:240px;
+  height:175px;
+  margin:auto;
+  position:relative;
+  cursor:pointer;
+  background:linear-gradient(135deg,#ffafcc,#ff5d8f,#c9184a);
+  border-radius:24px;
+}
+#sealedFlap{
+  position:absolute;
+  top:0;left:0;
+  width:100%;height:95px;
+  background:linear-gradient(135deg,#ff5d8f,#a4133c);
+  border-radius:24px 24px 0 0;
+  transform-origin:bottom;
+  transition:.9s;
+}
+#heartSeal{
+  position:absolute;
+  top:68px;
+  left:50%;
+  transform:translateX(-50%);
+  width:44px;height:44px;
+  border-radius:50%;
+  background:#ff4d6d;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+#card{
+  position:absolute;
+  top:175px;
+  width:100%;height:175px;
+  background:#fff;
+  border-radius:24px;
+  padding:26px;
+  opacity:0;
+  transition:1s;
+}
+#sealedLetter.open #sealedFlap{transform:rotateX(180deg)}
+#sealedLetter.open #card{top:10px;opacity:1}
+
+/* Cake */
+#cakeSvg{width:240px}
+#flame{fill:orange;cursor:pointer}
+#flame.blowout{opacity:0}
+
+/* Knife */
+#knifeGroup{cursor:pointer}
+
+/* Confetti */
+.confetti{
+  position:fixed;
+  width:8px;height:8px;
+  top:-10px;
+  animation:fall linear infinite;
+}
+@keyframes fall{to{transform:translateY(110vh)}}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 BACKGROUND MUSIC -->
+<audio id="bgMusic" autoplay loop muted playsinline>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- SCREEN 0 -->
+<div class="screen active">
+  <div id="sealedLetter">
+    <div id="sealedFlap"></div>
+    <div id="heartSeal">💌</div>
+    <div id="card"></div>
+  </div>
+</div>
+
+<!-- SCREEN 1 -->
+<div class="screen">
+<h1>🎉 Hello 🎉</h1>
+<p>
+Today is not an ordinary day ✨  
+Because someone truly special 💖  
+was born today 🎂
+</p>
+<button onclick="next()">Next ➡️</button>
+</div>
+
+<!-- SCREEN 2 -->
+<div class="screen">
+<h1>🎂 Happy Birthday 🎂</h1>
+<p>
+May your day be full of smiles 😊  
+Love 💕 and beautiful moments ✨
+</p>
+<button onclick="next()">Next ➡️</button>
+</div>
+
+<!-- SCREEN 3 -->
+<div class="screen">
+<h1>🎁 Birthday Wishes 🎁</h1>
+<p>
+Cheers , beers and many more years 🍻🍻  
+May your future be bright 💡  
+May God give you brain 😄
+</p>
+<button onclick="next()">Next ➡️</button>
+</div>
+
+<!-- SCREEN 4 -->
+<div class="screen">
+<h1>💖 Warm Wish 💖</h1>
+<p>
+You deserve love ❤️  
+care 🤗 and endless smiles 😊
+</p>
+<button onclick="next()">Next ➡️</button>
+</div>
+
+<!-- SCREEN 5 -->
+<div class="screen">
+<h1>🌠 Make a Wish 🌠</h1>
+<p>
+Close your eyes 👀  
+Take a deep breath 🌬️  
+Make a birthday wish ✨
+</p>
+<button onclick="next()">Make a Wish 💫</button>
+</div>
+
+<!-- SCREEN 6 -->
+<div class="screen">
+<h1>🕯️ Blow the Candle 🕯️</h1>
+<svg id="cakeSvg" viewBox="0 0 200 230">
+<rect x="30" y="90" width="140" height="90" rx="30" fill="#ff99c8"/>
+<ellipse cx="100" cy="90" rx="70" ry="20" fill="#fff0f6"/>
+<rect x="90" y="35" width="20" height="55" rx="8" fill="#834d80"/>
+<path id="flame" d="M100 30 Q105 20 110 30 Q105 40 100 30"/>
+</svg>
+<p>Tap the flame 🕯️💨</p>
+</div>
+
+<!-- SCREEN 7 -->
+<div class="screen">
+<h1>🔪 Cut the Cake 🎂</h1>
+<svg id="cakeSvg" viewBox="0 0 200 230">
+<rect x="30" y="90" width="140" height="90" rx="30" fill="#ff99c8"/>
+<ellipse cx="100" cy="90" rx="70" ry="20" fill="#fff0f6"/>
+<g id="knifeGroup" transform="translate(100,20)">
+<polygon points="-3,0 3,0 1,80 -1,80" fill="#dee2e6"/>
+<rect x="-6" y="-12" width="12" height="14" rx="3" fill="#495057"/>
+</g>
+</svg>
+<p>Tap the knife 🔪</p>
+</div>
+
+<!-- SCREEN 8 -->
+<div class="screen">
+<h1>❤️ Final Wishes ❤️</h1>
+<p>
+Peace 🕊️ Success 🚀  
+and endless happiness 😍
+</p>
+<button onclick="next()">Next ➡️</button>
+</div>
+
+<!-- SCREEN 9 -->
+<div class="screen">
+<h1>😄 Oyee Suno 😄</h1>
+<p>
+Oyee moti 😜 thoda kam gussa kara kar 😢  
+chhoti chhoti baat pr bhadak jati hai 🤧  
+but you’re precious 💖
+</p>
+<button onclick="replay()">Replay 🔁</button>
+</div>
+
+<script>
+const screens=document.querySelectorAll(".screen");
+const bgMusic=document.getElementById("bgMusic");
+let i=0,candle=true,cut=false;
+
+const card=document.getElementById("card");
+card.textContent="💌 Hello 💌\n\nThis little letter is just to remind you\nhow special today is 💖✨";
+
+document.getElementById("sealedLetter").onclick=()=>{
+  document.getElementById("sealedLetter").classList.add("open");
+
+  // FIRST USER INTERACTION → MUSIC ENABLE
+  bgMusic.muted=false;
+  bgMusic.volume=0.6;
+  bgMusic.play().catch(()=>{});
+
+  setTimeout(next,1300);
+};
+
+function next(){
+  screens[i].classList.remove("active");
+  i++;
+  screens[i].classList.add("active");
+}
+
+document.getElementById("flame").onclick=()=>{
+  if(!candle)return;
+  candle=false;
+  document.getElementById("flame").classList.add("blowout");
+  confetti();
+  setTimeout(next,1200);
+};
+
+const knife=document.getElementById("knifeGroup");
+knife.onclick=()=>{
+  if(cut)return;
+  cut=true;
+  knife.style.transform="translate(100px,80px)";
+  confetti();
+  setTimeout(next,1200);
+};
+
+function replay(){
+  screens[i].classList.remove("active");
+  i=0;candle=true;cut=false;
+
+  bgMusic.currentTime=0;
+  bgMusic.play().catch(()=>{});
+
+  document.getElementById("flame").classList.remove("blowout");
+  knife.style.transform="translate(100px,20px)";
+  screens[0].classList.add("active");
+}
+
+function confetti(){
+  for(let i=0;i<40;i++){
+    let c=document.createElement("div");
+    c.className="confetti";
+    c.style.left=Math.random()*100+"vw";
+    c.style.background=`hsl(${Math.random()*360},100%,70%)`;
+    c.style.animationDuration=2+Math.random()*3+"s";
+    document.body.appendChild(c);
+    c.onanimationend=()=>c.remove();
+  }
+}
+</script>
+
+</body>
+</html>
